@@ -1,0 +1,17 @@
+import content from './dailyBriefing.json';
+import archive from './dailyBriefingArchive.json';
+import config from './briefingConfig.json';
+import { getBriefingWindow } from '../lib/briefingWindow';
+import type { TerraReadingNote } from './terraReadingNotes';
+export type BriefingCategory = string;
+export const briefingDisplay = config.display;
+export const briefingChannels = config.channels.filter(channel => channel.enabled);
+export type BriefingItem = { id:string; category:BriefingCategory; title:string; originalTitle:string; source:string; sourceOrg:string; sourceDate:string; url:string; tags:string[]; summary:string; highlights:string[]; readingNote:string; doi?:string; verifiedAt:string; verificationUrls:string[]; terraNote?:TerraReadingNote; };
+export type BriefingIssue = { edition: { date:string; weekday:string; label:string; notice:string; source?: { name: string; url: string } }; items:BriefingItem[] };
+export const briefingEdition = content.edition;
+export const briefingTopics: string[] = config.topics;
+export const briefingItems: BriefingItem[] = content.items as BriefingItem[];
+const publishedIssues = [content, ...archive.issues].filter(issue => issue.items.length > 0);
+export const briefingAsOfDate = publishedIssues.reduce((latest, issue) => issue.edition.date > latest ? issue.edition.date : latest, '') || archive.asOfDate;
+export const briefingIssues: BriefingIssue[] = getBriefingWindow(publishedIssues, briefingAsOfDate, briefingDisplay.archiveDays);
+export const carouselDates = getBriefingWindow(briefingIssues, briefingAsOfDate, briefingDisplay.carouselDays).map(issue => issue.edition.date);

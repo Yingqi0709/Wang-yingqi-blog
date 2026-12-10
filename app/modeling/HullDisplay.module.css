@@ -1,0 +1,45 @@
+.readout {
+  display: grid;
+  gap: .85rem;
+  color: var(--screen-ink);
+}
+
+.readout figure, .metric, .metric dd { margin: 0; }
+.readout figcaption, .metric dt { font-size: .75rem; color: var(--screen-muted); }
+.readout svg { display: block; width: 100%; }
+.profile svg { margin-top: .35rem; }
+
+.grid, .brackets, .samples { fill: none; }
+.grid { stroke: var(--screen-line); stroke-width: .7; }
+.brackets { stroke: var(--screen-gold); stroke-width: 1; opacity: .65; }
+.silhouette {
+  fill: var(--screen-gold);
+  fill-opacity: .11;
+  stroke: var(--screen-gold);
+  stroke-width: .9;
+  stroke-linejoin: round;
+}
+.samples { stroke: var(--screen-gold); stroke-width: .9; stroke-linecap: round; opacity: .68; }
+
+.metric {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem;
+  padding-block: .5rem;
+  border-block: 1px solid var(--screen-line);
+}
+.metric dd {
+  font: 600 clamp(1.15rem, 1.8vw, 1.55rem)/1.1 ui-monospace, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+}
+.distribution svg { height: 1.65rem; margin-top: .45rem; fill: var(--screen-gold); }
+.axis {
+  display: flex;
+  justify-content: space-between;
+  padding-top: .2rem;
+  color: var(--screen-muted);
+  font-size: .66rem;
+}

@@ -1,0 +1,29 @@
+{
+  "display": {
+    "enabled": true,
+    "title": "每日拾光",
+    "subtitle": "AI 日报 / 文献雷达",
+    "cover": "/images/briefing-cover.jpg",
+    "archiveDays": 90,
+    "carouselDays": 7,
+    "autoPlay": true,
+    "intervalSeconds": 8,
+    "showCovers": true,
+    "showTerraNotes": false
+  },
+  "topics": ["AI 工具", "智能体", "机器学习", "深度学习", "语言模型", "计算机视觉", "多模态", "生成模型", "高效训练"],
+  "channels": [
+    {
+      "id": "ai",
+      "name": "AI 日报",
+      "shortName": "AI 动态",
+      "enabled": true
+    },
+    {
+      "id": "research",
+      "name": "深度学习文献雷达",
+      "shortName": "深度学习论文",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "edition": {
+    "date": "2026.12.06",
+    "weekday": "星期日",
+    "label": "每日选刊",
+    "notice": "本期深度学习导读围绕语言模型与高效训练，论文日期采用 arXiv 首次提交日期。",
+    "source": {
+      "name": "XingHuiSama 每日选刊",
+      "url": "https://www.xinghuisama.top/#daily-briefing"
+    }
+  },
+  "items": [
+    {
+      "category": "ai",
+      "id": "minimax-m4",
+      "title": "MiniMax M4 把长上下文的设计重点放在显存开销上",
+      "originalTitle": "MiniMax M4: The Intelligence Frontier Under Compute Constraints",
+      "source": "MiniMax 官方博客",
+      "sourceOrg": "MiniMax",
+      "sourceDate": "2026.12.04",
+      "url": "https://www.minimax.io/blog/m4",
+      "tags": [
+        "机器学习"
+      ],
+      "summary": "MiniMax 发布原生多模态模型 M4，并介绍如何在长上下文推理中减少高带宽显存占用。公告中的评测由厂商提供。",
+      "highlights": [
+        "模型采用混合专家架构，厂商标注总参数 2.74 万亿、激活参数 660 亿。",
+        "公告标注上下文窗口为 100 万 token。",
+        "技术说明将 MSA2 和 MFlashKV 列为应对长上下文显存压力的两项设计。"
+      ],
+      "readingNote": "读部署部分时，分别看能接收多少输入、长输入下完成任务的质量，以及测试使用的硬件和吞吐设置。",
+      "verifiedAt": "2026.12.06",
+      "verificationUrls": [
+        "https://www.minimax.io/blog/m4",
+        "https://ir.minimax.io/news-events/new-releases"
+      ]
+    },
+    {
+      "category": "ai",
+      "id": "gemini-4-live",
+      "title": "Google 发布 Gemini 4 Live 与实时语音翻译模型",
+      "originalTitle": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+      "source": "Google 官方博客",
+      "sourceOrg": "Google",
+      "sourceDate": "2026.12.02",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "tags": [
+        "AI 工具",
+        "机器学习"
+      ],
+      "summary": "Google 公布面向实时多模态对话和流式语音翻译的两款模型。翻译版据官方介绍支持 70 多种语言。",
+      "highlights": [
+        "Gemini 4 Live 面向实时互动，提供可调整的思考设置。",
+        "Live Translate 在接收持续语音输入时逐步提供翻译。",
+        "Google 的对比评估将译文开始播放前的等待时间和后续语音滞后分开衡量。"
+      ],
+      "readingNote": "阅读厂商测评时，可以先找目标语对，再分别判断开场等待和后续滞后是否适合使用场景。",
+      "verifiedAt": "2026.12.06",
+      "verificationUrls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+      ]
+    },
+    {
+      "category": "ai",
+      "id": "next-wam",
+      "title": "Next-WAM 在训练时预测画面，在执行时直接生成动作",
+      "originalTitle": "Next-WAM: Any-to-any World Action Model for Robotic Manipulation",
+      "source": "arXiv 预印本",
+      "sourceOrg": "香港中文大学 MMLab",
+      "sourceDate": "2026.12.03",
+      "url": "https://arxiv.org/abs/2612.05971v1",
+      "tags": [
+        "智能体",
+        "机器学习"
+      ],
+      "summary": "香港中文大学 MMLab 等机构的研究者在预印本中提出机器人操作模型 Next-WAM，把子任务描述、未来画面预测与连续动作放入同一框架。",
+      "highlights": [
+        "模型设有理解、生成和动作三个专家，通过注意力交换信息。",
+        "未来画面为训练提供监督，执行时可以从已有观测和任务信息直接生成动作。",
+        "作者在 LIBERO、LIBERO-Plus 与实体机器人桌面任务上进行了测试。"
+      ],
+      "readingNote": "先看预测画面的消融实验，再看实体任务覆盖了哪些操作。两部分分别回答训练机制和实物泛化问题。",
+      "verifiedAt": "2026.12.06",
+      "verificationUrls": [
+        "https://arxiv.org/abs/2612.05971v1",
+        "https://arxiv.org/html/2612.05971v1"
+      ]
+    },
+    {
+      "id": "arxiv-1706.03762",
+      "category": "research",
+      "title": "Transformer 如何用注意力读懂词序",
+      "originalTitle": "Attention Is All You Need",
+      "source": "arXiv",
+      "sourceOrg": "arXiv",
+      "sourceDate": "2017.06.12",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "tags": [
+        "深度学习",
+        "语言模型"
+      ],
+      "summary": "Transformer 用自注意力建立词与词之间的联系，用位置编码补上顺序信息。",
+      "highlights": [
+        "同一句话里的每个词都可以直接关注其他位置。"
+      ],
+      "readingNote": "观察编码器和解码器的注意力掩码，理解生成文本时模型如何避免看到后面的词。",
+      "verifiedAt": "2026.12.10",
+      "verificationUrls": [
+        "https://arxiv.org/abs/1706.03762"
+      ]
+    },
+    {
+      "id": "arxiv-2106.09685",
+      "category": "research",
+      "title": "LoRA 如何用少量参数微调大模型",
+      "originalTitle": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "source": "arXiv",
+      "sourceOrg": "arXiv",
+      "sourceDate": "2021.06.17",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "tags": [
+        "深度学习",
+        "语言模型",
+        "高效训练"
+      ],
+      "summary": "LoRA 冻结预训练模型，在部分权重旁增加低秩矩阵，让训练集中在较小的更新量上。",
+      "highlights": [
+        "论文将权重的变化写成两个小矩阵的乘积，推理前可以把更新合并回原权重。"
+      ],
+      "readingNote": "留意秩的选择如何同时影响可训练参数量和下游任务表现。",
+      "verifiedAt": "2026.12.10",
+      "verificationUrls": [
+        "https://arxiv.org/abs/2106.09685"
+      ]
+    },
+    {
+      "id": "arxiv-2205.14135",
+      "category": "research",
+      "title": "FlashAttention 为什么能节省显存",
+      "originalTitle": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "source": "arXiv",
+      "sourceOrg": "arXiv",
+      "sourceDate": "2022.05.27",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "tags": [
+        "深度学习",
+        "高效训练",
+        "语言模型"
+      ],
+      "summary": "FlashAttention 把注意力计算分块，减少 GPU 不同层级存储之间的数据搬运，同时保留精确注意力。",
+      "highlights": [
+        "在线更新 softmax 统计量，使算法可以跳过完整注意力矩阵的写回。"
+      ],
+      "readingNote": "读性能对比时，同时看序列长度、显存占用和实际运行时间。",
+      "verifiedAt": "2026.12.10",
+      "verificationUrls": [
+        "https://arxiv.org/abs/2205.14135"
+      ]
+    }
+  ]
+}

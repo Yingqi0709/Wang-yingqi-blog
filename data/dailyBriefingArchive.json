@@ -1,0 +1,327 @@
+{
+  "windowDays": 90,
+  "asOfDate": "2026.12.06",
+  "issues": [
+    {
+      "edition": {
+        "date": "2026.12.05",
+        "weekday": "星期六",
+        "label": "每日选刊",
+        "notice": "本期深度学习导读围绕视觉表征与多模态学习，论文日期采用 arXiv 首次提交日期。",
+        "source": {
+          "name": "XingHuiSama 每日选刊",
+          "url": "https://www.xinghuisama.top/#daily-briefing"
+        }
+      },
+      "items": [
+        {
+          "category": "ai",
+          "id": "qwen4-35b-a3b-open",
+          "title": "阿里 Qwen 开放 Qwen4-35B-A3B 多模态模型权重",
+          "originalTitle": "Qwen4-35B-A3B",
+          "source": "Qwen",
+          "sourceOrg": "Qwen",
+          "sourceDate": "2026.12.04",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "tags": [
+            "AI 工具",
+            "机器学习"
+          ],
+          "summary": "阿里 Qwen 团队开放一款支持文字、图像和视频输入的混合专家模型，输出为文本。Hugging Face 于 12 月 4 日发布联合适配说明。",
+          "highlights": [
+            "官方模型卡标注 Apache 2.0 许可证。",
+            "发布资料给出的原生上下文上限为 100 万 token。",
+            "发布资料区分主模型参数、逐 token 激活参数和额外嵌入参数，并列出多种推理框架的支持。"
+          ],
+          "readingNote": "估算本地部署时，可分别核对权重总量、量化规格和长上下文缓存，逐 token 激活量只能反映部分开销。",
+          "verifiedAt": "2026.12.05",
+          "verificationUrls": [
+            "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+          ]
+        },
+        {
+          "category": "ai",
+          "id": "mistral-crashtral-preview",
+          "title": "Mistral 预览 Crashtral，用学习模型估计正面碰撞中的车身变形",
+          "originalTitle": "Introducing Mistral Crash Dynamics.",
+          "source": "Mistral",
+          "sourceOrg": "Mistral",
+          "sourceDate": "2026.12.03",
+          "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+          "tags": [
+            "机器学习",
+            "AI 工具"
+          ],
+          "summary": "Mistral 发布正面碰撞模拟模型的早期预览，以传统有限元计算为参照，探索在设计阶段快速筛选车辆结构方案。",
+          "highlights": [
+            "团队报告使用八种车辆的约四万次整车碰撞模拟预训练。",
+            "预览可将模型预测与参考有限元结果并排对照，查看变形、应力和塑性应变。",
+            "公告称模型权重计划于 2027 年 1 月开放。"
+          ],
+          "readingNote": "速度和精度来自 Mistral 的评测。对新车型做设计筛选后，仍需高保真模拟和实车测试验证。",
+          "verifiedAt": "2026.12.05",
+          "verificationUrls": [
+            "https://mistral.ai/news/mistral-crash-dynamics/",
+            "https://mistral.ai/news/?categories=company"
+          ]
+        },
+        {
+          "category": "ai",
+          "id": "bfl-flung-language-flow",
+          "title": "Black Forest Labs 发布 FLUNG，研究从头训练语言流模型",
+          "originalTitle": "Towards Training Your Language Flow Model from Scratch",
+          "source": "Black Forest Labs",
+          "sourceOrg": "Black Forest Labs",
+          "sourceDate": "2026.12.03",
+          "url": "https://bfl.ai/research/flung",
+          "tags": [
+            "机器学习"
+          ],
+          "summary": "Black Forest Labs 发布 FLUNG 8B 和 arXiv 预印本，探索用变分流匹配生成语言，以及并行细化多个 token 的效果。",
+          "highlights": [
+            "团队报告使用约一万亿 token 的开放来源数据，从头训练模型。",
+            "作者在约十亿参数的受控实验中使用相同数据、分词器和预算，对比连续语言流与离散扩散的并行解码表现。",
+            "研究代码与权重按 CC BY-NC 4.0 提供，模型卡标明非商业研究用途。"
+          ],
+          "readingNote": "结果来自作者的预印本和评测。比较生成效率时，可同时看每次前向处理的 token 数和实测延迟。",
+          "verifiedAt": "2026.12.05",
+          "verificationUrls": [
+            "https://bfl.ai/research/flung",
+            "https://arxiv.org/abs/2612.06003",
+            "https://huggingface.co/black-forest-labs/flung-8b"
+          ]
+        },
+        {
+          "id": "arxiv-2010.11929",
+          "category": "research",
+          "title": "ViT 如何把图像送进 Transformer",
+          "originalTitle": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+          "source": "arXiv",
+          "sourceOrg": "arXiv",
+          "sourceDate": "2020.10.22",
+          "url": "https://arxiv.org/abs/2010.11929",
+          "tags": [
+            "深度学习",
+            "计算机视觉"
+          ],
+          "summary": "ViT 把图像切成小块，编码成向量序列，再用 Transformer 学习块与块之间的关系。",
+          "highlights": [
+            "作者比较了不同规模的预训练数据对图像分类迁移效果的影响。"
+          ],
+          "readingNote": "把图像块的大小和输入序列长度联系起来，再看计算开销。",
+          "verifiedAt": "2026.12.10",
+          "verificationUrls": [
+            "https://arxiv.org/abs/2010.11929"
+          ]
+        },
+        {
+          "id": "arxiv-1512.03385",
+          "category": "research",
+          "title": "ResNet 的跳跃连接解决了什么问题",
+          "originalTitle": "Deep Residual Learning for Image Recognition",
+          "source": "arXiv",
+          "sourceOrg": "arXiv",
+          "sourceDate": "2015.12.10",
+          "url": "https://arxiv.org/abs/1512.03385",
+          "tags": [
+            "深度学习",
+            "计算机视觉"
+          ],
+          "summary": "ResNet 引入跳跃连接，让一组卷积层学习相对于输入的修正量，使更深的图像网络更容易优化。",
+          "highlights": [
+            "当层组的输入输出形状相同时，可以直接相加，传播一条恒等路径。"
+          ],
+          "readingNote": "从论文中的普通网络与残差网络训练误差曲线开始读。",
+          "verifiedAt": "2026.12.10",
+          "verificationUrls": [
+            "https://arxiv.org/abs/1512.03385"
+          ]
+        },
+        {
+          "id": "arxiv-2103.00020",
+          "category": "research",
+          "title": "CLIP 如何对齐图像与自然语言",
+          "originalTitle": "Learning Transferable Visual Models From Natural Language Supervision",
+          "source": "arXiv",
+          "sourceOrg": "arXiv",
+          "sourceDate": "2021.02.26",
+          "url": "https://arxiv.org/abs/2103.00020",
+          "tags": [
+            "深度学习",
+            "多模态",
+            "计算机视觉"
+          ],
+          "summary": "CLIP 在图文对上训练两个编码器，让匹配的图像描述在同一表示空间中更接近。",
+          "highlights": [
+            "预测时，类别可以写成文字提示，与图像表示计算相似度。"
+          ],
+          "readingNote": "重点看作者如何构造类别提示，以及提示措辞对零样本分类的影响。",
+          "verifiedAt": "2026.12.10",
+          "verificationUrls": [
+            "https://arxiv.org/abs/2103.00020"
+          ]
+        }
+      ]
+    },
+    {
+      "edition": {
+        "date": "2026.12.04",
+        "weekday": "星期五",
+        "label": "每日选刊",
+        "notice": "本期深度学习导读围绕生成模型与偏好学习，论文日期采用 arXiv 首次提交日期。",
+        "source": {
+          "name": "XingHuiSama 每日选刊",
+          "url": "https://www.xinghuisama.top/#daily-briefing"
+        }
+      },
+      "items": [
+        {
+          "category": "ai",
+          "id": "ai2-molmo-3-spatial",
+          "title": "Ai2 开放 Molmo 3，将跨视角定位与视觉分割纳入同一模型",
+          "originalTitle": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+          "source": "Ai2",
+          "sourceOrg": "Ai2",
+          "sourceDate": "2026.12.03",
+          "url": "https://allenai.org/blog/molmo3",
+          "tags": [
+            "机器学习",
+            "AI 工具"
+          ],
+          "summary": "Ai2 发布 Molmo 3 视觉语言模型系列，将图像和视频理解与物体空间定位结合，并开放 4B、8B 权重及训练材料。",
+          "highlights": [
+            "模型可以估计物体距离和表面朝向，也可以跨视角匹配同一点并判断它是否被遮挡。",
+            "根据自然语言描述，模型能用点、分割掩膜或三维边界框标出目标。",
+            "团队分别报告跨视角定位、分割和作为机器人操作策略骨干的评测。"
+          ],
+          "readingNote": "公告中的比较来自 Ai2。可同看跨视角可见性与距离误差，单张图识别准确不代表三维定位同样准确。",
+          "verifiedAt": "2026.12.04",
+          "verificationUrls": [
+            "https://allenai.org/blog/molmo3"
+          ]
+        },
+        {
+          "category": "ai",
+          "id": "microsoft-understanding-ai-schools-guide",
+          "title": "微软发布学校 AI 指南，说明默认设置和学区控制",
+          "originalTitle": "AI for schools: What families and schools can expect from Microsoft",
+          "source": "Microsoft",
+          "sourceOrg": "Microsoft",
+          "sourceDate": "2026.12.02",
+          "url": "https://blogs.microsoft.com/on-the-issues/2026/12/02/ai-for-schools-what-families-and-schools-can-expect-from-microsoft/",
+          "tags": [
+            "AI 工具"
+          ],
+          "summary": "微软发布面向家长和教育工作者的指南，说明学校账户下教育 AI 产品的用途、访问控制和数据保护。",
+          "highlights": [
+            "指南包含通俗概览和详细问答，覆盖 Study and Learn、Reading Coach 等教育工具。",
+            "微软说明，学校可将 Copilot Chat 限制为 Study and Learn，限制也适用于 Edge 中的 Copilot Chat。",
+            "文章更新说明已有的合同路径。美国学区自 11 月 1 日起可选择把相关安全与隐私承诺纳入协议。"
+          ],
+          "readingNote": "这是微软对自身产品和协议选项的说明。阅读时可区分产品默认设置、学校可选设置和已签合同承诺。",
+          "verifiedAt": "2026.12.04",
+          "verificationUrls": [
+            "https://blogs.microsoft.com/on-the-issues/2026/12/02/ai-for-schools-what-families-and-schools-can-expect-from-microsoft/"
+          ]
+        },
+        {
+          "category": "ai",
+          "id": "nvidia-gtc-dc-robotics-dec26",
+          "title": "NVIDIA 公布机器人模型、边缘芯片认证与研究平台计划",
+          "originalTitle": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+          "source": "NVIDIA",
+          "sourceOrg": "NVIDIA",
+          "sourceDate": "2026.12.01",
+          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+          "tags": [
+            "机器学习",
+            "AI 工具"
+          ],
+          "summary": "NVIDIA 在华盛顿 GTC 介绍机器人训练、模拟和端侧运行相关更新，涵盖模型、芯片与合作开发平台。",
+          "highlights": [
+            "公告介绍用于人形机器人的开放模型 GR00T 2，以及面向机器人和车辆导航的 Alpamayo 2 Edge。",
+            "NVIDIA 表示，IGX Thor 芯片已由 TÜV Rheinland 认证符合 IEC 61508。",
+            "NVIDIA 与 Agile Robots 合作的研究用人形机器人 Agile ONE SN 计划于 2027 年初推出。"
+          ],
+          "readingNote": "模型和发布时间来自厂商。芯片认证与整机安全验证的范围不同，阅读时可分别核对。",
+          "verifiedAt": "2026.12.04",
+          "verificationUrls": [
+            "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+            "https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/"
+          ]
+        },
+        {
+          "id": "arxiv-2006.11239",
+          "category": "research",
+          "title": "从加噪到去噪，读懂 DDPM",
+          "originalTitle": "Denoising Diffusion Probabilistic Models",
+          "source": "arXiv",
+          "sourceOrg": "arXiv",
+          "sourceDate": "2020.06.19",
+          "url": "https://arxiv.org/abs/2006.11239",
+          "tags": [
+            "深度学习",
+            "生成模型"
+          ],
+          "summary": "DDPM 把图像生成拆成多步去噪，从随机噪声逐步恢复样本。",
+          "highlights": [
+            "前向过程逐渐加入高斯噪声，神经网络学习反向过程中的去噪预测。"
+          ],
+          "readingNote": "对照训练和采样两段算法，观察时间步在两处如何使用。",
+          "verifiedAt": "2026.12.10",
+          "verificationUrls": [
+            "https://arxiv.org/abs/2006.11239"
+          ]
+        },
+        {
+          "id": "arxiv-2112.10752",
+          "category": "research",
+          "title": "潜空间扩散如何生成高分辨率图像",
+          "originalTitle": "High-Resolution Image Synthesis with Latent Diffusion Models",
+          "source": "arXiv",
+          "sourceOrg": "arXiv",
+          "sourceDate": "2021.12.20",
+          "url": "https://arxiv.org/abs/2112.10752",
+          "tags": [
+            "深度学习",
+            "生成模型",
+            "计算机视觉"
+          ],
+          "summary": "潜空间扩散先用自编码器压缩图像，再在低维表示上学习去噪，最后解码回像素空间。",
+          "highlights": [
+            "交叉注意力把文本等条件输入接入去噪网络。"
+          ],
+          "readingNote": "区分压缩阶段的重建误差和扩散模型采样造成的差异。",
+          "verifiedAt": "2026.12.10",
+          "verificationUrls": [
+            "https://arxiv.org/abs/2112.10752"
+          ]
+        },
+        {
+          "id": "arxiv-2305.18290",
+          "category": "research",
+          "title": "DPO 如何从偏好样本训练语言模型",
+          "originalTitle": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+          "source": "arXiv",
+          "sourceOrg": "arXiv",
+          "sourceDate": "2023.05.29",
+          "url": "https://arxiv.org/abs/2305.18290",
+          "tags": [
+            "深度学习",
+            "语言模型",
+            "高效训练"
+          ],
+          "summary": "DPO 把成对回答的偏好转化为直接优化语言模型的目标。",
+          "highlights": [
+            "损失函数比较候选回答相对参考模型的对数概率，并利用人类标出的偏好。"
+          ],
+          "readingNote": "读公式时先标出偏好回答、另一条回答和固定参考模型三者的位置。",
+          "verifiedAt": "2026.12.10",
+          "verificationUrls": [
+            "https://arxiv.org/abs/2305.18290"
+          ]
+        }
+      ]
+    }
+  ]
+}
