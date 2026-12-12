@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Image from 'next/image';
+import { siteConfig } from '@/siteConfig';
 import { notFound } from 'next/navigation';
 import { BookOpen, MessageSquare, Pencil } from 'lucide-react';
 import { getBlog } from '@/lib/communityStore';
@@ -25,7 +27,20 @@ export default async function MemberBlog({ params, searchParams }: Props) {
   const [{ handle }, viewer, query] = await Promise.all([params, currentMember(), searchParams]);
   const articles = pageNumber(query.articles), guestbook = pageNumber(query.notes);
   const blog = await getBlog(handle, viewer?.handle, articles, guestbook);
-  if (!blog) notFound();
+  const isOwner = handle.toLowerCase() === siteConfig.communityOwnerHandle;
+  if (!blog) {
+    if (!isOwner) notFound();
+    return <div className="mx-auto max-w-4xl space-y-5 text-slate-900 dark:text-white">
+      <Link href="/friends" className="text-sm underline underline-offset-4">← 返回名片墙</Link>
+      <header className={panel}>
+        <Image src={siteConfig.avatarUrl} width={80} height={80} alt="" className="mb-4 size-20 rounded-full border-4 border-violet-400/65 object-cover" />
+        <p className={muted}>站主 · @{siteConfig.communityOwnerHandle}</p>
+        <h1 className="mt-2 text-3xl font-bold">{siteConfig.authorName}的博客</h1>
+        <p className="my-4 leading-7">{siteConfig.bio}</p>
+        <Link href="/about" className={glass.button}>关于站主</Link>
+        <p className={'mt-6 ' + muted}>站主认领账号后可加好友、留言。 <Link className="underline underline-offset-4" href={'/community?mode=register&handle=' + siteConfig.communityOwnerHandle}>站主认领</Link></p>
+      </header></div>;
+  }
   const { member, relationship, posts, notes } = blog;
   const own = relationship === 'self';
   const url = '/community/' + member.handle;
@@ -45,9 +60,10 @@ export default async function MemberBlog({ params, searchParams }: Props) {
   return <div className="mx-auto w-full max-w-4xl space-y-6 text-slate-900 dark:text-slate-50">
     <Link href="/community" className="text-sm underline underline-offset-4">← 博友社区</Link>
     <header className={panel}>
-      <p className={muted}>@{member.handle}</p>
+      {isOwner && <Image src={siteConfig.avatarUrl} width={80} height={80} alt="" className="mb-4 size-20 rounded-full border-4 border-violet-400/65 object-cover" />}
+      <p className={muted}>{isOwner && '站主 · '}@{member.handle}</p>
       <h1 className="mt-2 break-words text-3xl font-bold sm:text-4xl">{member.nickname}的博客</h1>
-      {member.bio && <p className="mt-4 whitespace-pre-wrap break-words leading-7">{member.bio}</p>}
+      {(member.bio || isOwner) && <p className="mt-4 whitespace-pre-wrap break-words leading-7">{member.bio || siteConfig.bio}</p>}
       <div className="mt-5 flex flex-wrap items-start gap-3">
         <ShareBlog handle={member.handle} />
         {!viewer && <Link href={login} className={glass.button}>登录后加好友</Link>}
@@ -60,6 +76,7 @@ export default async function MemberBlog({ params, searchParams }: Props) {
         <summary className="w-fit cursor-pointer font-semibold">编辑个人资料</summary>
         <CommunityForm action="profile" className="mt-4 space-y-4">
           <label className="block">昵称<input name="nickname" className={input} required maxLength={40} defaultValue={member.nickname} /></label>
+          {!isOwner && <label className="block">名片头像链接（选填）<input name="avatar" type="url" className={input} maxLength={2048} defaultValue={member.avatar} placeholder="https://…" /></label>}
           <label className="block">个人简介<textarea name="bio" className={input} maxLength={300} rows={3} defaultValue={member.bio} /></label>
           <SubmitButton>保存资料</SubmitButton>
         </CommunityForm>

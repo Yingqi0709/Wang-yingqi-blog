@@ -1,36 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Link2 } from 'lucide-react';
-import type { Friend } from '@/lib/friendLinks';
+import { Check, Copy, Link2 } from 'lucide-react';
 import { copyText } from '@/lib/copyText';
 import { siteConfig } from '@/siteConfig';
 import glass from '@/components/LiquidGlassButton.module.css';
-import BackButton from '@/components/BackButton';
 import FriendFields from './FriendFields';
 import FriendInvite from './FriendInvite';
 import { applyForLink } from './actions';
 
 const panel = 'rounded-3xl border border-white/55 bg-white/55 shadow-xl backdrop-blur-xl dark:border-white/15 dark:bg-slate-800/50';
 
-function FriendCard({ friend }: { friend: Friend }) {
-  const [broken, setBroken] = useState(false);
-  return <a href={friend.url} target="_blank" rel="noopener noreferrer" className={`${panel} group relative flex min-w-0 flex-col gap-4 overflow-hidden p-6 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-indigo-400`}>
-    <span className="pointer-events-none absolute -right-8 -bottom-12 h-32 w-32 rounded-full bg-indigo-400/20 blur-2xl transition-opacity group-hover:opacity-100 opacity-0" />
-    <span className="flex items-center gap-4">
-      <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-tr from-indigo-400/60 to-purple-400/40 p-[3px] text-xl font-bold shadow-sm">
-        {friend.avatar && !broken ? <Image alt="" src={friend.avatar} unoptimized width={64} height={64} onError={() => setBroken(true)} referrerPolicy="no-referrer" className="size-full rounded-full object-cover transition-transform duration-700 motion-safe:group-hover:rotate-[360deg]" /> : friend.name.slice(0, 1)}
-      </span>
-      <span className="min-w-0 flex-1"><span className="block truncate text-lg font-bold">{friend.name}</span><span className="mt-1 block truncate text-xs text-indigo-700 dark:text-indigo-300">{new URL(friend.url).hostname}</span></span>
-      <ArrowUpRight size={16} aria-hidden="true" />
-    </span>
-    <span className="relative break-words text-sm leading-6 text-slate-700 dark:text-slate-300">{friend.description}</span>
-  </a>;
-}
-
-export default function FriendsBoard({ friends, siteUrl }: { friends: Friend[]; siteUrl: string }) {
+export default function FriendsBoard({ siteUrl }: { siteUrl: string }) {
   const [copyMessage, setCopyMessage] = useState('');
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -40,12 +22,8 @@ export default function FriendsBoard({ friends, siteUrl }: { friends: Friend[]; 
   async function copy() {
     setCopyMessage(await copyText(card) ? '名片已复制' : '请选中上方名片并复制');
   }
-  return <main className="relative z-10 mx-auto max-w-5xl px-5 pt-24 pb-20 text-slate-900 sm:px-10 dark:text-white">
-    <BackButton />
+  return <div className="mt-14 md:mt-20">
     <FriendInvite siteUrl={siteUrl} />
-    {friends.length > 0 && <section aria-label="友情链接" className="mb-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {friends.map(friend => <FriendCard key={friend.id} friend={friend} />)}
-    </section>}
     <section id="exchange" className={`${panel} mx-auto mt-6 max-w-3xl scroll-mt-24 p-6 sm:p-8`}>
       <h2 className="flex items-center gap-3 text-2xl"><Link2 size={22} aria-hidden="true" />交换友链</h2>
       <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">你也有博客？复制下面的名片放到你的友链页，再提交你的站点。站主通过申请后，大家就能从这里访问你的博客。</p>
@@ -73,5 +51,5 @@ export default function FriendsBoard({ friends, siteUrl }: { friends: Friend[]; 
       <p role="status" className="mt-2 text-sm">{message}</p>
     </section>
     <div className="mx-auto mt-4 max-w-3xl text-right"><Link href="/friends/manage" className="text-xs underline underline-offset-4">站主管理</Link></div>
-  </main>;
+  </div>;
 }

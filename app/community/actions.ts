@@ -58,7 +58,7 @@ async function runAction(form: FormData): Promise<ActionResult> {
   const body = read(form, 'body');
   switch (action) {
     case 'profile':
-      await updateProfile(actor, read(form, 'nickname'), read(form, 'bio'));
+      await updateProfile(actor, read(form, 'nickname'), read(form, 'bio'), form.has('avatar') && actor !== siteConfig.communityOwnerHandle ? read(form, 'avatar') : undefined);
       return ok('个人资料已保存。');
     case 'post':
       await publishPost(actor, read(form, 'title'), body);

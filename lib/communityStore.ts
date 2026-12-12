@@ -3,7 +3,7 @@ import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
-export type Member = { handle: string; nickname: string; bio: string; createdAt: number };
+export type Member = { handle: string; nickname: string; bio: string; avatar: string; createdAt: number };
 export type Relationship = 'self' | 'none' | 'incoming' | 'outgoing' | 'friends';
 export type FriendshipAction = 'request' | 'accept' | 'decline' | 'cancel' | 'remove';
 export type BlogPost = { id: number; title: string; body: string; createdAt: number };
@@ -58,6 +58,16 @@ async function connect() {
         key TEXT PRIMARY KEY, until_ms INTEGER NOT NULL, hits INTEGER NOT NULL)`,
       'CREATE INDEX IF NOT EXISTS limits_expiry ON rate_limits(until_ms)',
     ], 'write');
+    const migration = await db.transaction('write');
+    try {
+      const columns = await migration.execute('PRAGMA table_info(members)');
+      if (!columns.rows.some(row => row.name === 'avatar')) {
+        await migration.execute("ALTER TABLE members ADD COLUMN avatar TEXT NOT NULL DEFAULT ''");
+      }
+      await migration.commit();
+    } finally {
+      migration.close();
+    }
     return db;
   } catch (error) {
     db.close();
@@ -74,10 +84,10 @@ function database() {
 }
 
 function member(row: Row): Member {
-  return { handle: String(row.handle), nickname: String(row.nickname), bio: String(row.bio), createdAt: Number(row.created) };
+  return { handle: String(row.handle), nickname: String(row.nickname), bio: String(row.bio), avatar: String(row.avatar || ''), createdAt: Number(row.created) };
 }
 
-const publicColumns = 'm.handle, m.nickname, m.bio, m.created';
+const publicColumns = 'm.handle, m.nickname, m.bio, m.avatar, m.created';
 const cleanHandle = (value: string) => value.trim().toLowerCase();
 const handlePattern = /^[a-z][a-z0-9_-]{2,23}$/;
 const digest = (value: string) => createHash('sha256').update(value).digest('hex');
@@ -145,7 +155,7 @@ export async function registerAccount(input: string, nicknameInput: string, pass
     }
     throw error;
   }
-  return { member: { handle, nickname, bio: '', createdAt }, token };
+  return { member: { handle, nickname, bio: '', avatar: '', createdAt }, token };
 }
 
 export async function loginAccount(input: string, password: string, rateKey: string) {
@@ -187,6 +197,12 @@ export async function getMember(input: string): Promise<Member | null> {
   return result.rows[0] ? member(result.rows[0]) : null;
 }
 
+export async function listDirectoryMembers(): Promise<Member[]> {
+  const db = await database();
+  const result = await db.execute(`SELECT ${publicColumns} FROM members m ORDER BY created DESC, handle`);
+  return result.rows.map(member);
+}
+
 export async function searchMembers(input: string): Promise<Member[]> {
   const db = await database();
   const query = input.trim().toLowerCase().slice(0, 80);
@@ -204,9 +220,16 @@ async function applyWrite(sql: string, args: InValue[], failure: string) {
   if (!result.rowsAffected) throw new CommunityError(failure);
 }
 
-export async function updateProfile(actor: string, nickname: string, bio: string) {
-  await applyWrite('UPDATE members SET nickname=?, bio=? WHERE handle=?',
-    [field(nickname, '昵称', 40), field(bio, '个人简介', 300, true), actor], '没有找到这个账号。');
+export async function updateProfile(actor: string, nickname: string, bio: string, avatar?: string) {
+  const url = avatar?.trim();
+  if (url) {
+    const address = URL.canParse(url) ? new URL(url) : null;
+    if (!address || url.length > 2048 || !['http:', 'https:'].includes(address.protocol) || address.username || address.password) {
+      throw new CommunityError('请填写有效的 HTTP 或 HTTPS 头像链接。');
+    }
+  }
+  await applyWrite('UPDATE members SET nickname=?, bio=?, avatar=COALESCE(?,avatar) WHERE handle=?',
+    [field(nickname, '昵称', 40), field(bio, '个人简介', 300, true), url ?? null, actor], '没有找到这个账号。');
 }
 
 export async function publishPost(actor: string, title: string, body: string) {

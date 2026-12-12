@@ -16,8 +16,8 @@ export default function FriendInvite({ siteUrl }: { siteUrl: string }) {
   }
   return <section id="friend-invite" className="mx-auto mb-6 max-w-3xl scroll-mt-24 overflow-hidden rounded-3xl border border-white/55 bg-white/55 shadow-xl backdrop-blur-xl dark:border-white/15 dark:bg-slate-800/50">
     <div className="p-6 sm:p-8">
-      <h1 className="text-2xl font-black">友链</h1>
-      <p className="my-4 text-sm leading-6 text-slate-700 dark:text-slate-300">想在本站写博客、加好友或留言？去博友社区找朋友。</p>
+      <h2 className="text-2xl font-black">加入博友社区</h2>
+      <p className="my-4 text-sm leading-6 text-slate-700 dark:text-slate-300">注册后，你的博客也会出现在名片墙上。</p>
       <Link href="/community" className={glass.button}>进入博友社区 <ArrowUpRight size={16} /></Link>
     </div>
     <div className="border-t border-white/40 px-6 py-5 dark:border-white/10 sm:px-8">
