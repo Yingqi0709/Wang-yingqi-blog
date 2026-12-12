@@ -4,7 +4,8 @@ import matter from 'gray-matter';
 import { siteConfig } from '../siteConfig';
 
 const sections = [
-  { title: '友链', href: '/friends', match: /友链|博友|友情链接|交换链接|加.{0,5}好友|联系站主|分享博客|微信号|QQ号/i, intro: '在友链页可以复制站主的 QQ 或微信号，在对应应用发好友申请；也可以分享博客链接、扫码访问，或提交自己的博客交换友链。' },
+  { title: '博友社区', href: '/community', match: /社区|博友|好友|私[信聊]|留言|注册|登录|发消息|自己的博客/, intro: '在社区注册账号就有自己的博客。打开另一位博友的主页可以加好友、公开留言，成为好友后可以在站内私信。' },
+  { title: '友链', href: '/friends', match: /友链|友情链接|交换链接|分享博客/, intro: '友链页可以分享本站地址，或提交自己的站点交换链接。' },
   { title: '关于博主', href: '/about', match: /关于|博主|作者|站长|站主|个人简介|自我介绍/, intro: '本站站主是 ' + siteConfig.authorName + '。' + siteConfig.bio },
   { title: '照片墙', href: '/photowall', match: /照片|摄影|相册|画廊/, intro: '在光影画廊里点开相册，就能看到里面的照片。' },
   { title: '文章归档', href: '/timeline', match: /文章|博客推荐|归档|阅读/, intro: '归档按时间整理了博客文章。' },

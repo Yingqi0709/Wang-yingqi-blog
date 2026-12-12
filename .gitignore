@@ -43,6 +43,8 @@ next-env.d.ts
 # Local briefing credentials, drafts and runtime data
 /manager_data/briefing/
 /manager_data/friends/
+/manager_data/community/
+/manager_data/community/
 *.connection.json
 __pycache__/
 *.py[cod]

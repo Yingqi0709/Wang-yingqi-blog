@@ -51,8 +51,8 @@ export default function ProfileCard({ postCount, chatterCount, photoCount }: { p
         </div>
 
         <div className="flex gap-2 md:gap-3 flex-wrap justify-center md:justify-end w-full md:w-auto" onClick={(e) => e.stopPropagation()}>
-          <Link href="/friends#friend-invite" className="inline-flex items-center gap-1.5 rounded-xl border border-white/45 bg-white/50 px-3 text-xs font-bold text-indigo-700 shadow-sm hover:bg-white/70 dark:border-white/15 dark:bg-slate-700/55 dark:text-indigo-200">
-            <UserRoundPlus size={16} aria-hidden="true" />加我好友
+          <Link href="/community" className="inline-flex items-center gap-1.5 rounded-xl border border-white/45 bg-white/50 px-3 text-xs font-bold text-indigo-700 shadow-sm hover:bg-white/70 dark:border-white/15 dark:bg-slate-700/55 dark:text-indigo-200">
+            <UserRoundPlus size={16} aria-hidden="true" />博友社区
           </Link>
           <SocialBtn type="github" url={siteConfig.social?.github} />
           <SocialBtn type="gitee" url={siteConfig.social?.gitee} />

@@ -5,7 +5,7 @@ import { listFriends } from '@/lib/friendStore';
 import FriendsBoard from './FriendsBoard';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: '友链 | ' + siteConfig.title, description: '联系站主、分享博客或申请交换友链。' };
+export const metadata = { title: '友链 | ' + siteConfig.title, description: '分享博客、交换友链或前往博友社区。' };
 
 export default async function FriendsPage() {
   const friends = await listFriends(true);

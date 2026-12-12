@@ -77,6 +77,7 @@ export default function Navbar() {
     { name: '说说', href: '/moments' },
     { name: '建模', href: '/modeling' },
     { name: siteConfig.chatterTitle, href: '/chatter' },
+    { name: '社区', href: '/community' },
     { name: '友链', href: '/friends' },
     { name: '关于', href: '/about' },
   ];
