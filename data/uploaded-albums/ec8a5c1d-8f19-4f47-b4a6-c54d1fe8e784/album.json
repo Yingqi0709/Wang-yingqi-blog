@@ -1,0 +1,22 @@
+{
+  "albumId": "24d72af7-7359-4f71-81b0-d0b0e98c96a9",
+  "savedAt": 1797072804809,
+  "photos": [
+    {
+      "url": "/api/album-photos/ec8a5c1d-8f19-4f47-b4a6-c54d1fe8e784/0.jpg",
+      "caption": ""
+    },
+    {
+      "url": "/api/album-photos/ec8a5c1d-8f19-4f47-b4a6-c54d1fe8e784/1.jpg",
+      "caption": ""
+    },
+    {
+      "url": "/api/album-photos/ec8a5c1d-8f19-4f47-b4a6-c54d1fe8e784/2.jpg",
+      "caption": ""
+    },
+    {
+      "url": "/api/album-photos/ec8a5c1d-8f19-4f47-b4a6-c54d1fe8e784/3.jpg",
+      "caption": ""
+    }
+  ]
+}

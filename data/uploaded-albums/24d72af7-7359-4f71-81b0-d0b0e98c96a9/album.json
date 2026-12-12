@@ -1,0 +1,16 @@
+{
+  "albumId": "24d72af7-7359-4f71-81b0-d0b0e98c96a9",
+  "savedAt": 1797072698834,
+  "photos": [
+    {
+      "url": "/api/album-photos/24d72af7-7359-4f71-81b0-d0b0e98c96a9/0.jpg",
+      "caption": "数媒国三"
+    }
+  ],
+  "details": {
+    "title": "证书",
+    "description": "获奖证书",
+    "date": "2026.12.12",
+    "cover": "/api/album-photos/24d72af7-7359-4f71-81b0-d0b0e98c96a9/0.jpg"
+  }
+}
