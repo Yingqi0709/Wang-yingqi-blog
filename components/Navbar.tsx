@@ -11,6 +11,7 @@ export default function Navbar() {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const navPath = pathname === '/community' || pathname.startsWith('/community/') ? '/friends' : pathname;
 
   // --- 🌟 物理引擎：菜单转动逻辑 ---
   const wheelRef = useRef<HTMLDivElement>(null);
@@ -77,7 +78,6 @@ export default function Navbar() {
     { name: '说说', href: '/moments' },
     { name: '建模', href: '/modeling' },
     { name: siteConfig.chatterTitle, href: '/chatter' },
-    { name: '社区', href: '/community' },
     { name: '友链', href: '/friends' },
     { name: '关于', href: '/about' },
   ];
@@ -94,7 +94,7 @@ export default function Navbar() {
           </Link>
           <nav aria-label="主导航" className="flex flex-1 max-w-2xl items-center justify-between gap-2 whitespace-nowrap text-sm font-bold">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href || pathname.startsWith(`${link.href}/`);
+              const isActive = navPath === link.href || navPath.startsWith(`${link.href}/`);
               return (
                 <Link key={link.href} href={link.href} aria-current={isActive ? 'page' : undefined} className={`relative py-1 transition-colors ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-700 dark:text-slate-200 hover:text-indigo-600'}`}>
                   {link.name}
@@ -162,7 +162,7 @@ export default function Navbar() {
                   </div>
 
                   {navLinks.map((link, index) => {
-                    const isActive = pathname === link.href || pathname.startsWith(`${link.href}/`);
+                    const isActive = navPath === link.href || navPath.startsWith(`${link.href}/`);
                     const angle = index * (360 / navLinks.length);
 
                     return (

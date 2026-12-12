@@ -25,7 +25,9 @@ function checkOwnerKey(handle: string, key: string) {
 }
 
 function returnPath(path: string, fallback: string) {
-  return /^\/community(?:\/(?:messages\/)?[a-z][a-z0-9_-]{2,23})?\/?$/.test(path) ? path : fallback;
+  if (/^\/community\/?(?:#inbox)?$/.test(path)) return path.replace('/community', '/friends');
+  if (/^\/friends\/?(?:#inbox)?$/.test(path)) return path;
+  return /^\/community\/(?:messages\/)?[a-z][a-z0-9_-]{2,23}\/?(?:#guestbook)?$/.test(path) ? path : fallback;
 }
 
 async function runAction(form: FormData): Promise<ActionResult> {
@@ -37,7 +39,7 @@ async function runAction(form: FormData): Promise<ActionResult> {
   if (action === 'logout') {
     await revokeSession(jar.get(communityCookie)?.value || '');
     jar.delete(communityCookie);
-    return ok('已退出登录。', '/community');
+    return ok('已退出登录。', '/friends');
   }
   if (action === 'register' || action === 'login') {
     const h = await headers();
@@ -49,7 +51,7 @@ async function runAction(form: FormData): Promise<ActionResult> {
       : await loginAccount(handle, password, ip);
     const secure = h.get('origin')?.startsWith('https://') || h.get('x-forwarded-proto')?.split(',')[0].trim() === 'https';
     jar.set(communityCookie, session.token, { httpOnly: true, secure: !!secure, sameSite: 'lax', path: '/', maxAge: SESSION_MAX_AGE });
-    const destination = action === 'register' ? '/community/' + session.member.handle : '/community';
+    const destination = action === 'register' ? '/community/' + session.member.handle : '/friends';
     return ok(action === 'register' ? '你的博客已创建。' : '已登录。', returnPath(read(form, 'returnTo'), destination));
   }
 

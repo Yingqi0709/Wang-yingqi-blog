@@ -39,8 +39,8 @@ export function CommunityForm({ action, handle, idValue, returnTo, resetOnSucces
       setResult(next);
       if (next.ok) {
         if (resetOnSuccess) form.reset();
-        if (next.redirectTo) router.replace(next.redirectTo);
-        router.refresh();
+        if (next.redirectTo) window.location.replace(next.redirectTo);
+        else router.refresh();
       }
     } catch {
       setResult({ ok: false, message: '连接中断，请刷新确认是否已保存。' });

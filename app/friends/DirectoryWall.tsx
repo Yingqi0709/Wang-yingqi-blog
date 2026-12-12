@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import BackButton from '@/components/BackButton';
 
 type DirectoryCard = {
@@ -32,13 +32,14 @@ function Avatar({ name, avatar }: Pick<DirectoryCard, 'name' | 'avatar'>) {
   );
 }
 
-export default function DirectoryWall({ cards }: { cards: DirectoryCard[] }) {
+export default function DirectoryWall({ cards, children }: { cards: DirectoryCard[]; children: ReactNode }) {
   return (
     <section aria-labelledby="directory-title">
       <div className="mb-4 md:mb-6"><BackButton /></div>
       <header className="mb-8 md:mb-12">
         <h1 id="directory-title" className="mb-2 font-serif text-3xl font-black tracking-widest drop-shadow-sm md:mb-4 md:text-4xl">云端引力</h1>
         <p className="font-serif text-sm leading-relaxed text-slate-700 md:text-base dark:text-slate-300">那些散落在赛博宇宙各处的有趣灵魂与神经节点。</p>
+        {children}
       </header>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
         {cards.map(card => (
@@ -61,6 +62,7 @@ export default function DirectoryWall({ cards }: { cards: DirectoryCard[] }) {
           </li>
         ))}
       </ul>
+      {!cards.length && <p role="status" className="text-sm">没有找到匹配的名片。</p>}
     </section>
   );
 }

@@ -9,7 +9,7 @@ const clock = new Intl.DateTimeFormat('zh-CN', { month: 'numeric', day: 'numeric
 
 export default async function ConversationPage({ params, searchParams }: { params: Promise<{ handle: string }>; searchParams: Promise<{ before?: string }> }) {
   const [{ handle }, viewer, query] = await Promise.all([params, currentMember(), searchParams]);
-  if (!viewer) redirect('/community?returnTo=' + encodeURIComponent('/community/messages/' + handle) + '#account');
+  if (!viewer) redirect('/friends?returnTo=' + encodeURIComponent('/community/messages/' + handle) + '#account');
   const cursor = Number(query.before);
   const before = Number.isSafeInteger(cursor) && cursor > 0 ? cursor : undefined;
   const conversation = await getConversation(viewer.handle, handle, before);
@@ -18,7 +18,7 @@ export default async function ConversationPage({ params, searchParams }: { param
 
   return <div className="mx-auto w-full max-w-3xl space-y-5 text-slate-900 dark:text-white">
     {!before && <RefreshConversation />}
-    <Link href="/community#inbox" className="text-sm underline underline-offset-4">← 返回收件箱</Link>
+    <Link href="/friends#inbox" className="text-sm underline underline-offset-4">← 返回收件箱</Link>
     <section className="rounded-3xl border border-white/55 bg-white/75 p-5 shadow-lg backdrop-blur-xl sm:p-8 dark:border-white/15 dark:bg-slate-800/85">
       <header className="border-b border-slate-400/30 pb-4">
         <h1 className="break-words text-2xl font-bold sm:text-3xl">和{member.nickname}的私信</h1>

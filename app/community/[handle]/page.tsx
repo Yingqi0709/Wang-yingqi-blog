@@ -31,20 +31,20 @@ export default async function MemberBlog({ params, searchParams }: Props) {
   if (!blog) {
     if (!isOwner) notFound();
     return <div className="mx-auto max-w-4xl space-y-5 text-slate-900 dark:text-white">
-      <Link href="/friends" className="text-sm underline underline-offset-4">← 返回名片墙</Link>
+      <Link href="/friends" className="text-sm underline underline-offset-4">← 返回友链</Link>
       <header className={panel}>
         <Image src={siteConfig.avatarUrl} width={80} height={80} alt="" className="mb-4 size-20 rounded-full border-4 border-violet-400/65 object-cover" />
         <p className={muted}>站主 · @{siteConfig.communityOwnerHandle}</p>
         <h1 className="mt-2 text-3xl font-bold">{siteConfig.authorName}的博客</h1>
         <p className="my-4 leading-7">{siteConfig.bio}</p>
         <Link href="/about" className={glass.button}>关于站主</Link>
-        <p className={'mt-6 ' + muted}>站主认领账号后可加好友、留言。 <Link className="underline underline-offset-4" href={'/community?mode=register&handle=' + siteConfig.communityOwnerHandle}>站主认领</Link></p>
+        <p className={'mt-6 ' + muted}>站主认领账号后可加好友、留言。 <Link className="underline underline-offset-4" href={'/friends?mode=register&handle=' + siteConfig.communityOwnerHandle + '#account'}>站主认领</Link></p>
       </header></div>;
   }
   const { member, relationship, posts, notes } = blog;
   const own = relationship === 'self';
   const url = '/community/' + member.handle;
-  const login = '/community?returnTo=' + encodeURIComponent(url) + '#account';
+  const login = (target: string) => '/friends?returnTo=' + encodeURIComponent(target) + '#account';
   function pages(what: 'articles' | 'notes', current: number, more: boolean) {
     const href = (page: number) => url + '?articles=' + (what === 'articles' ? page : articles) + '&notes=' + (what === 'notes' ? page : guestbook) + (what === 'articles' ? '#posts-title' : '#guestbook-title');
     if (current === 1 && !more) return null;
@@ -58,7 +58,7 @@ export default async function MemberBlog({ params, searchParams }: Props) {
   }
 
   return <div className="mx-auto w-full max-w-4xl space-y-6 text-slate-900 dark:text-slate-50">
-    <Link href="/community" className="text-sm underline underline-offset-4">← 博友社区</Link>
+    <Link href="/friends" className="text-sm underline underline-offset-4">← 返回友链</Link>
     <header className={panel}>
       {isOwner && <Image src={siteConfig.avatarUrl} width={80} height={80} alt="" className="mb-4 size-20 rounded-full border-4 border-violet-400/65 object-cover" />}
       <p className={muted}>{isOwner && '站主 · '}@{member.handle}</p>
@@ -66,7 +66,7 @@ export default async function MemberBlog({ params, searchParams }: Props) {
       {(member.bio || isOwner) && <p className="mt-4 whitespace-pre-wrap break-words leading-7">{member.bio || siteConfig.bio}</p>}
       <div className="mt-5 flex flex-wrap items-start gap-3">
         <ShareBlog handle={member.handle} />
-        {!viewer && <Link href={login} className={glass.button}>登录后加好友</Link>}
+        {!viewer && <Link href={login(url)} className={glass.button}>登录后加好友</Link>}
         {viewer && relationship === 'none' && friendButton('request', '加好友')}
         {relationship === 'outgoing' && friendButton('cancel', '撤回好友申请')}
         {relationship === 'incoming' && <>{friendButton('accept', '接受好友申请')}{friendButton('decline', '拒绝申请')}</>}
@@ -106,7 +106,7 @@ export default async function MemberBlog({ params, searchParams }: Props) {
       {viewer ? <CommunityForm action="note" handle={member.handle} resetOnSuccess className="my-5 space-y-3">
         <label className="block">公开留言<textarea name="body" className={input} rows={3} maxLength={1000} required /></label>
         <SubmitButton>发表留言</SubmitButton>
-      </CommunityForm> : <Link href={login} className={glass.button + ' mt-4'}>登录后留言</Link>}
+      </CommunityForm> : <Link href={login(url + '#guestbook')} className={glass.button + ' mt-4'}>登录后留言</Link>}
       {notes.length === 0 && <p className={'mt-5 ' + muted}>还没有留言。</p>}
       {notes.map(note => <article key={note.id} className="mt-5 border-t border-slate-400/25 pt-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">

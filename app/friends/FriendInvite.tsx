@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { ArrowUpRight, ChevronDown, Copy, QrCode } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { copyText } from '@/lib/copyText';
@@ -15,12 +14,7 @@ export default function FriendInvite({ siteUrl }: { siteUrl: string }) {
     setMessage(ok ? label + '已复制' : '请选中' + label + '手动复制，手机上可以长按。');
   }
   return <section id="friend-invite" className="mx-auto mb-6 max-w-3xl scroll-mt-24 overflow-hidden rounded-3xl border border-white/55 bg-white/55 shadow-xl backdrop-blur-xl dark:border-white/15 dark:bg-slate-800/50">
-    <div className="p-6 sm:p-8">
-      <h2 className="text-2xl font-black">加入博友社区</h2>
-      <p className="my-4 text-sm leading-6 text-slate-700 dark:text-slate-300">注册后，你的博客也会出现在名片墙上。</p>
-      <Link href="/community" className={glass.button}>进入博友社区 <ArrowUpRight size={16} /></Link>
-    </div>
-    <div className="border-t border-white/40 px-6 py-5 dark:border-white/10 sm:px-8">
+    <div className="px-6 py-5 sm:px-8">
       <h2 className="text-lg">分享博客</h2>
       <div className="mt-3 flex flex-wrap gap-3">
         <button type="button" className={glass.button} onClick={() => void copy(siteUrl, '首页链接')}><Copy size={15} />复制首页链接</button>
