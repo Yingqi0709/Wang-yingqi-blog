@@ -22,3 +22,25 @@ npm run dev
 ## 建模页素材
 
 Ying qi-01 的主舰点云使用 [XinghuisamaBlogs](https://github.com/heiehiehi/XinghuisamaBlogs) 的原始 END-01 模型（`public/media/end-01.bin`），协议为 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。本站调整了显示名称和渲染效果，并添加尾焰、僚机及信息屏。
+
+## 代码结构速查
+
+| 想改什么 | 去哪里 |
+| --- | --- |
+| 站名、头像、背景、弹幕、社交账号 | [siteConfig.ts](./siteConfig.ts) |
+| 正文排版（标题、列表、引用、代码块） | [app/article-prose.css](./app/article-prose.css) |
+| Markdown 清洗与渲染（空行、代码块、公式） | [lib/markdownPage.ts](./lib/markdownPage.ts) + [lib/renderMarkdown.mjs](./lib/renderMarkdown.mjs) |
+| 读取 posts / chatters / moments | [lib/content.ts](./lib/content.ts) |
+| 日期显示 | [lib/formatDate.ts](./lib/formatDate.ts) |
+| 相册、友链、项目、首页字幕 | [data/](./data) 下的同名文件 |
+| 页面与接口 | [app/](./app)（文件路径就是网址） |
+
+## 本地检查命令
+
+```bash
+npm test          # Markdown 渲染与清洗的单元测试
+npx tsc --noEmit  # 类型检查（build 时也会检查，类型错误会直接失败）
+npm run lint      # 代码规范
+```
+
+上传照片、发表说说/讨论的按钮只在 `localhost` 打开时出现（见 `lib/albumAccess.ts`），线上是只读站点。

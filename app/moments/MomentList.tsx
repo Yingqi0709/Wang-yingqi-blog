@@ -5,16 +5,8 @@ import { useRouter } from 'next/navigation';
 import PublishComposer from '../../components/PublishComposer';
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { MapPin, Clock, Sparkles, Search, ArrowDownAZ, ArrowUpZA, ChevronLeft, ChevronRight, Ghost } from 'lucide-react';
+import { timeAgo } from '../../lib/formatDate';
 
-function timeAgo(dateStr: string) {
-  const date = new Date(dateStr);
-  const now = new Date();
-  const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
-  if (diffInSeconds < 60) return '刚刚';
-  if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} 分钟前`;
-  if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} 小时前`;
-  return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
-}
 
 export type Moment = { id: string; date: string; content: string; images: string[]; location: string };
 

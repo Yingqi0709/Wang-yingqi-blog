@@ -10,7 +10,7 @@ export default function ClickEffect() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let ripples: any[] = [];
+    const ripples: Ripple[] = [];
 
     const resize = () => {
       canvas.width = window.innerWidth;
@@ -22,7 +22,6 @@ export default function ClickEffect() {
     class Ripple {
       x: number; y: number;
       r: number;        // 半径
-      maxR: number;     // 最大半径
       opacity: number;  // 透明度
       velocity: number; // 扩散速度
 
@@ -30,7 +29,6 @@ export default function ClickEffect() {
         this.x = x;
         this.y = y;
         this.r = 0;
-        this.maxR = 60;   // 涟漪扩散的大小，60 比较克制
         this.opacity = 0.6;
         this.velocity = 2.5;
       }

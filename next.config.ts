@@ -1,18 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  //  核心修改 1：关掉纯静态导出，让 Vercel 帮你把 API 跑起来！
+  // 纯静态导出会禁用 API 路由，这里保持默认（由 Node 服务端渲染）。
   // output: 'export',
 
-  //  核心修改 2：Vercel 不需要强制加斜杠，关掉它能避免很多 API 路径匹配错误
-  // trailingSlash: true,
-
-  // 下面这些可以保留
   images: {
     unoptimized: true,
   },
+
+  // 类型错误直接让 build 失败，避免把运行期才炸的问题拖到线上。
+  // 提交前可以先跑 `npx tsc --noEmit` 和 `npm test`。
   typescript: {
-    ignoreBuildErrors: true, // 忽略 TS 错误，方便快速部署
+    ignoreBuildErrors: false,
   },
 };
 
