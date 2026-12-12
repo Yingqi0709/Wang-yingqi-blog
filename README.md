@@ -11,7 +11,11 @@ npm run dev
 
 打开 [本地首页](http://localhost:3000)。站名、站主昵称、头像和社交主页在 [siteConfig.ts](./siteConfig.ts) 中配置。
 
-进入[友链管理](http://localhost:3000/friends/manage)，使用本地 `.env.local` 中的 `FRIENDS_ADMIN_KEY` 审核、编辑或移除友链。上线后可用 `NEXT_PUBLIC_SITE_URL` 指定友链名片上的博客公网地址。
+把[博客首页](http://43.143.123.128/)发给朋友即可访问。首页名片上的「加我好友」会打开[友链页](http://43.143.123.128/friends)：访客可以复制 QQ 或微信号，到对应应用搜索并发送好友申请。页面还可复制首页和友链页链接，或展开二维码，用手机扫码访问博客。
+
+有自己博客的访客可以点「申请友链」，提交站名、简介和网址，头像选填。站主在 `/friends/manage` 使用该部署环境中配置的 `FRIENDS_ADMIN_KEY` 审核。通过后，访客的站点会出现在友链页；QQ 和微信的好友申请由站主在各自应用里处理。
+
+分享地址默认取 [siteConfig.ts](./siteConfig.ts) 中的 `publicUrl`。更换域名时可以修改该字段，也可以设置 `NEXT_PUBLIC_SITE_URL` 后重新构建。
 
 ## 建模页素材
 

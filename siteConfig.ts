@@ -1,6 +1,7 @@
 export const siteConfig = {
   // 1. 网站标题与博主信息
   title: "Wang yingqi 宅男宝藏小屋",
+  publicUrl: "http://43.143.123.128/",
   authorName: "Wang yingqi",
   bio: "喜欢打游戏，在金铲铲之战、王者荣耀、和平精英、皇室战争间穿梭的普通人。近期正埋头于金铲铲新赛季冲榜。",
 

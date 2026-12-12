@@ -1,6 +1,9 @@
 "use client";
 
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { UserRoundPlus } from 'lucide-react';
+import { copyText } from '../lib/copyText';
 import { siteConfig } from '../siteConfig';
 import { useToast } from './ToastProvider';
 
@@ -8,9 +11,9 @@ export default function ProfileCard({ postCount, chatterCount, photoCount }: { p
   const router = useRouter();
   const { showToast } = useToast();
 
-  const copyToClipboard = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    showToast(`✨ ${label}已复制到剪贴板: ${text}`, 'success');
+  const copyToClipboard = async (text: string, label: string) => {
+    if (await copyText(text)) showToast(`${label}已复制`, 'success');
+    else window.prompt(`请手动复制${label}`, text);
   };
 
   return (
@@ -48,6 +51,9 @@ export default function ProfileCard({ postCount, chatterCount, photoCount }: { p
         </div>
 
         <div className="flex gap-2 md:gap-3 flex-wrap justify-center md:justify-end w-full md:w-auto" onClick={(e) => e.stopPropagation()}>
+          <Link href="/friends#friend-invite" className="inline-flex items-center gap-1.5 rounded-xl border border-white/45 bg-white/50 px-3 text-xs font-bold text-indigo-700 shadow-sm hover:bg-white/70 dark:border-white/15 dark:bg-slate-700/55 dark:text-indigo-200">
+            <UserRoundPlus size={16} aria-hidden="true" />加我好友
+          </Link>
           <SocialBtn type="github" url={siteConfig.social?.github} />
           <SocialBtn type="gitee" url={siteConfig.social?.gitee} />
           <SocialBtn type="google" url={siteConfig.social?.google} />

@@ -2,14 +2,15 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Link2 } from 'lucide-react';
 import type { Friend } from '@/lib/friendLinks';
-import { isLocalAlbumHost } from '@/lib/albumAccess';
+import { copyText } from '@/lib/copyText';
 import { siteConfig } from '@/siteConfig';
 import glass from '@/components/LiquidGlassButton.module.css';
 import BackButton from '@/components/BackButton';
 import FriendFields from './FriendFields';
+import FriendInvite from './FriendInvite';
 import { applyForLink } from './actions';
 
 const panel = 'rounded-3xl border border-white/55 bg-white/55 shadow-xl backdrop-blur-xl dark:border-white/15 dark:bg-slate-800/50';
@@ -29,35 +30,25 @@ function FriendCard({ friend }: { friend: Friend }) {
   </a>;
 }
 
-export default function FriendsBoard({ friends }: { friends: Friend[] }) {
-  const [address, setAddress] = useState('');
+export default function FriendsBoard({ friends, siteUrl }: { friends: Friend[]; siteUrl: string }) {
   const [copyMessage, setCopyMessage] = useState('');
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  useEffect(() => {
-    const configured = process.env.NEXT_PUBLIC_SITE_URL || '';
-    const host = window.location;
-    setAddress(configured || (isLocalAlbumHost(host.host) ? '' : host.origin));
-  }, []);
-  const avatar = address ? new URL(siteConfig.avatarUrl, address).href : '（填写博客的公开头像地址）';
-  const card = `名称：${siteConfig.title}\n站主：${siteConfig.authorName}\n简介：${siteConfig.bio}\n链接：${address || '（填写博客的公网网址）'}\n头像：${avatar}`;
+  const avatar = new URL(siteConfig.avatarUrl, siteUrl).href;
+  const card = `名称：${siteConfig.title}\n站主：${siteConfig.authorName}\n简介：${siteConfig.bio}\n链接：${siteUrl}\n头像：${avatar}`;
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(card);
-      setCopyMessage('名片已复制');
-    } catch {
-      setCopyMessage('请选中上方名片并复制');
-    }
+    setCopyMessage(await copyText(card) ? '名片已复制' : '请选中上方名片并复制');
   }
   return <main className="relative z-10 mx-auto max-w-5xl px-5 pt-24 pb-20 text-slate-900 sm:px-10 dark:text-white">
     <BackButton />
+    <FriendInvite siteUrl={siteUrl} />
     {friends.length > 0 && <section aria-label="友情链接" className="mb-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {friends.map(friend => <FriendCard key={friend.id} friend={friend} />)}
     </section>}
-    <section className={`${panel} mx-auto max-w-3xl p-6 sm:p-8`}>
-      <h1 className="flex items-center gap-3 text-2xl"><Link2 size={22} aria-hidden="true" />交换友链</h1>
-      <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">把本站名片放到你的博客，再提交你的站点信息。审核通过后，就能从这里去你家串门。</p>
+    <section id="exchange" className={`${panel} mx-auto mt-6 max-w-3xl scroll-mt-24 p-6 sm:p-8`}>
+      <h2 className="flex items-center gap-3 text-2xl"><Link2 size={22} aria-hidden="true" />交换友链</h2>
+      <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">你也有博客？复制下面的名片放到你的友链页，再提交你的站点。站主通过申请后，大家就能从这里访问你的博客。</p>
       <pre className="my-5 rounded-2xl border border-white/25 bg-white/35 p-4 text-sm leading-7 whitespace-pre-wrap break-words select-all dark:bg-slate-950/35">{card}</pre>
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" onClick={copy} className={glass.button}>{copyMessage === '名片已复制' ? <Check size={16} /> : <Copy size={16} />}复制本站名片</button>
