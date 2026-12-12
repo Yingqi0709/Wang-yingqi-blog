@@ -44,7 +44,7 @@ next-env.d.ts
 /manager_data/briefing/
 /manager_data/friends/
 /manager_data/community/
-/manager_data/community/
+/manager_data/community-owner.json
 *.connection.json
 __pycache__/
 *.py[cod]

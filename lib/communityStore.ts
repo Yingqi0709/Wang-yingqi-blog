@@ -2,6 +2,8 @@ import { createClient, type Client, type InValue, type Row } from '@libsql/clien
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { siteConfig } from '../siteConfig';
+import { legacyOwnerHandle, provisionCommunityOwner } from './communityOwner';
 
 export type Member = { handle: string; nickname: string; bio: string; avatar: string; createdAt: number };
 export type Relationship = 'self' | 'none' | 'incoming' | 'outgoing' | 'friends';
@@ -64,6 +66,7 @@ async function connect() {
       if (!columns.rows.some(row => row.name === 'avatar')) {
         await migration.execute("ALTER TABLE members ADD COLUMN avatar TEXT NOT NULL DEFAULT ''");
       }
+      await provisionCommunityOwner(migration);
       await migration.commit();
     } finally {
       migration.close();
@@ -135,6 +138,9 @@ export async function registerAccount(input: string, nicknameInput: string, pass
   const handle = cleanHandle(input);
   if (!handlePattern.test(handle) || handle === 'messages') {
     throw new CommunityError('账号需为 3–24 个字符，以英文字母开头，可含数字、下划线和短横线。messages 为保留名称。');
+  }
+  if (handle === siteConfig.communityOwnerHandle || handle === legacyOwnerHandle) {
+    throw new CommunityError('这个账号已为站主保留，请换一个。');
   }
   const nickname = field(nicknameInput, '昵称', 40);
   if (password.length < 8 || password.length > 128) throw new CommunityError('请使用 8–128 位密码。');

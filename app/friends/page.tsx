@@ -18,12 +18,19 @@ export const metadata = { title: '友链 | ' + siteConfig.title, description: '�
 type Query = { q?: string; mode?: string; returnTo?: string; handle?: string };
 
 export default async function FriendsPage({ searchParams }: { searchParams: Promise<Query> }) {
-  const [friends, members, me, query] = await Promise.all([listFriends(true), listDirectoryMembers(), currentMember(), searchParams]);
-  const dashboard = me ? await getDashboard(me.handle) : null;
+  const [me, query] = await Promise.all([currentMember(), searchParams]);
+  if (!me) {
+    return <><Navbar /><PageTransition>
+      <main className="relative z-10 mx-auto grid min-h-[80svh] w-full max-w-lg items-center px-5 pt-28 pb-12 text-slate-900 dark:text-white">
+        <AccountForm key={String(query.mode) + '/' + String(query.handle)} register={query.mode === 'register'}
+          initialHandle={typeof query.handle === 'string' ? query.handle.slice(0, 24) : ''}
+          returnTo={typeof query.returnTo === 'string' ? query.returnTo : ''} />
+      </main>
+    </PageTransition></>;
+  }
+  const [friends, members, dashboard] = await Promise.all([listFriends(true), listDirectoryMembers(), getDashboard(me.handle)]);
   const q = typeof query.q === 'string' ? query.q.trim().slice(0, 80) : '';
   const search = q.toLowerCase();
-  const returnTo = typeof query.returnTo === 'string' ? query.returnTo : '';
-  const accountLink = (mode: string) => '/friends?mode=' + mode + (returnTo ? '&returnTo=' + encodeURIComponent(returnTo) : '') + '#account';
   const ownerHandle = siteConfig.communityOwnerHandle;
   const owner = members.find(member => member.handle === ownerHandle);
   const cards = [
@@ -37,7 +44,7 @@ export default async function FriendsPage({ searchParams }: { searchParams: Prom
       description: friend.description, href: friend.url, avatar: friend.avatar })),
   ].filter(card => !search || card.name.toLowerCase().includes(search) ||
     (card.kind !== 'external' && card.href.slice('/community/'.length).includes(search)));
-  const unread = dashboard?.threads.reduce((count, thread) => count + thread.unread, 0) ?? 0;
+  const unread = dashboard.threads.reduce((count, thread) => count + thread.unread, 0);
   const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || '';
   const address = URL.canParse(configuredUrl) ? new URL(configuredUrl) : null;
   const siteUrl = address && ['https:', 'http:'].includes(address.protocol)
@@ -51,24 +58,15 @@ export default async function FriendsPage({ searchParams }: { searchParams: Prom
             <button className="text-sm font-bold underline-offset-4 hover:underline">搜索</button>
             {q && <Link href="/friends" className="text-sm underline">清除</Link>}
           </form>
-          {me && dashboard ? <>
-            <Link href={'/community/' + me.handle} className={glass.button}>我的博客</Link>
-            <Link href="#requests" className={glass.button}>好友申请{dashboard.incoming.length > 0 && ' · ' + dashboard.incoming.length}</Link>
-            <Link href="#my-friends" className={glass.button}>我的好友</Link>
-            <Link href="#inbox" className={glass.button}>收件箱{unread > 0 && ' · ' + unread}</Link>
-            <CommunityForm action="logout"><SubmitButton>退出登录</SubmitButton></CommunityForm>
-          </> : <>
-            <Link href={accountLink('login')} className={glass.button}>登录</Link>
-            <Link href={accountLink('register')} className={glass.button}>注册并创建博客</Link>
-          </>}
+          <Link href={'/community/' + me.handle} className={glass.button}>我的博客</Link>
+          <Link href="#requests" className={glass.button}>好友申请{dashboard.incoming.length > 0 && ' · ' + dashboard.incoming.length}</Link>
+          <Link href="#my-friends" className={glass.button}>我的好友</Link>
+          <Link href="#inbox" className={glass.button}>收件箱{unread > 0 && ' · ' + unread}</Link>
+          <CommunityForm action="logout"><SubmitButton>退出登录</SubmitButton></CommunityForm>
         </div>
       </DirectoryWall>
-      {dashboard ? <FriendDashboard dashboard={dashboard} /> :
-        <div className="mx-auto mt-10 max-w-xl rounded-3xl border border-white/55 bg-white/55 p-6 shadow-lg backdrop-blur-xl dark:border-white/15 dark:bg-slate-800/60">
-          <AccountForm key={String(query.mode) + '/' + String(query.handle)} register={query.mode === 'register'}
-            initialHandle={typeof query.handle === 'string' ? query.handle : ''} returnTo={returnTo} />
-        </div>}
-      <FriendsBoard siteUrl={siteUrl} />
+      <FriendDashboard dashboard={dashboard} />
+      <FriendsBoard siteUrl={siteUrl} showManage={me.handle === ownerHandle} />
     </main>
   </PageTransition></>;
 }

@@ -4,6 +4,8 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { FriendInputError, readFriend, type FriendRecord } from '@/lib/friendLinks';
 import { listFriends, moderateFriend, writeFriend } from '@/lib/friendStore';
+import { currentMember } from '@/app/community/server';
+import { siteConfig } from '@/siteConfig';
 
 function errorMessage(error: unknown) {
   if (error instanceof FriendInputError) return error.message;
@@ -13,6 +15,7 @@ function errorMessage(error: unknown) {
 
 export async function applyForLink(form: FormData) {
   try {
+    if (!await currentMember()) return { ok: false, message: '请先登录博友账号，再申请友链。' };
     await writeFriend(readFriend(form));
     return { ok: true, message: '申请已收到，通过后会出现在友链页。' };
   } catch (error) {
@@ -23,6 +26,7 @@ export async function applyForLink(form: FormData) {
 type ReviewResult = { ok: true; records: FriendRecord[] } | { ok: false; message: string };
 
 export async function reviewLinks(key: string, form?: FormData): Promise<ReviewResult> {
+  if ((await currentMember())?.handle !== siteConfig.communityOwnerHandle) return { ok: false, message: '请先使用站主账号登录。' };
   const configuredKey = process.env.FRIENDS_ADMIN_KEY;
   const hash = (value: string) => createHash('sha256').update(value).digest();
   if (!configuredKey || typeof key !== 'string' || !timingSafeEqual(hash(key), hash(configuredKey))) {

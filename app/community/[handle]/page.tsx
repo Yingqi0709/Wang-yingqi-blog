@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { siteConfig } from '@/siteConfig';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { BookOpen, MessageSquare, Pencil } from 'lucide-react';
 import { getBlog } from '@/lib/communityStore';
+import { legacyOwnerHandle } from '@/lib/communityOwner';
 import glass from '@/components/LiquidGlassButton.module.css';
 import { CommunityForm, ShareBlog, SubmitButton } from '../controls';
 import { currentMember } from '../server';
@@ -25,26 +26,22 @@ function pageNumber(value?: string) {
 
 export default async function MemberBlog({ params, searchParams }: Props) {
   const [{ handle }, viewer, query] = await Promise.all([params, currentMember(), searchParams]);
+  const oldOwnerLink = handle.toLowerCase() === legacyOwnerHandle;
+  const profilePath = '/community/' + (oldOwnerLink ? siteConfig.communityOwnerHandle : handle.toLowerCase());
+  if (!viewer) redirect('/friends?returnTo=' + encodeURIComponent(profilePath) + '#account');
   const articles = pageNumber(query.articles), guestbook = pageNumber(query.notes);
-  const blog = await getBlog(handle, viewer?.handle, articles, guestbook);
-  const isOwner = handle.toLowerCase() === siteConfig.communityOwnerHandle;
-  if (!blog) {
-    if (!isOwner) notFound();
-    return <div className="mx-auto max-w-4xl space-y-5 text-slate-900 dark:text-white">
-      <Link href="/friends" className="text-sm underline underline-offset-4">← 返回友链</Link>
-      <header className={panel}>
-        <Image src={siteConfig.avatarUrl} width={80} height={80} alt="" className="mb-4 size-20 rounded-full border-4 border-violet-400/65 object-cover" />
-        <p className={muted}>站主 · @{siteConfig.communityOwnerHandle}</p>
-        <h1 className="mt-2 text-3xl font-bold">{siteConfig.authorName}的博客</h1>
-        <p className="my-4 leading-7">{siteConfig.bio}</p>
-        <Link href="/about" className={glass.button}>关于站主</Link>
-        <p className={'mt-6 ' + muted}>站主认领账号后可加好友、留言。 <Link className="underline underline-offset-4" href={'/friends?mode=register&handle=' + siteConfig.communityOwnerHandle + '#account'}>站主认领</Link></p>
-      </header></div>;
+  if (oldOwnerLink) {
+    const pages = new URLSearchParams();
+    if (articles > 1) pages.set('articles', String(articles));
+    if (guestbook > 1) pages.set('notes', String(guestbook));
+    redirect(profilePath + (pages.size ? '?' + pages : ''));
   }
+  const blog = await getBlog(handle, viewer.handle, articles, guestbook);
+  if (!blog) notFound();
   const { member, relationship, posts, notes } = blog;
+  const isOwner = member.handle === siteConfig.communityOwnerHandle;
   const own = relationship === 'self';
   const url = '/community/' + member.handle;
-  const login = (target: string) => '/friends?returnTo=' + encodeURIComponent(target) + '#account';
   function pages(what: 'articles' | 'notes', current: number, more: boolean) {
     const href = (page: number) => url + '?articles=' + (what === 'articles' ? page : articles) + '&notes=' + (what === 'notes' ? page : guestbook) + (what === 'articles' ? '#posts-title' : '#guestbook-title');
     if (current === 1 && !more) return null;
@@ -66,8 +63,7 @@ export default async function MemberBlog({ params, searchParams }: Props) {
       {(member.bio || isOwner) && <p className="mt-4 whitespace-pre-wrap break-words leading-7">{member.bio || siteConfig.bio}</p>}
       <div className="mt-5 flex flex-wrap items-start gap-3">
         <ShareBlog handle={member.handle} />
-        {!viewer && <Link href={login(url)} className={glass.button}>登录后加好友</Link>}
-        {viewer && relationship === 'none' && friendButton('request', '加好友')}
+        {relationship === 'none' && friendButton('request', '加好友')}
         {relationship === 'outgoing' && friendButton('cancel', '撤回好友申请')}
         {relationship === 'incoming' && <>{friendButton('accept', '接受好友申请')}{friendButton('decline', '拒绝申请')}</>}
         {relationship === 'friends' && <><Link prefetch={false} href={'/community/messages/' + member.handle} className={glass.button}>发私信</Link>{friendButton('remove', '解除好友关系')}</>}
@@ -103,17 +99,17 @@ export default async function MemberBlog({ params, searchParams }: Props) {
     </section>
     <section id="guestbook" aria-labelledby="guestbook-title" className={panel + ' scroll-mt-24'}>
       <h2 id="guestbook-title" className="flex items-center gap-2 text-2xl font-bold"><MessageSquare size={23} aria-hidden="true" />留言板</h2>
-      {viewer ? <CommunityForm action="note" handle={member.handle} resetOnSuccess className="my-5 space-y-3">
+      <CommunityForm action="note" handle={member.handle} resetOnSuccess className="my-5 space-y-3">
         <label className="block">公开留言<textarea name="body" className={input} rows={3} maxLength={1000} required /></label>
         <SubmitButton>发表留言</SubmitButton>
-      </CommunityForm> : <Link href={login(url + '#guestbook')} className={glass.button + ' mt-4'}>登录后留言</Link>}
+      </CommunityForm>
       {notes.length === 0 && <p className={'mt-5 ' + muted}>还没有留言。</p>}
       {notes.map(note => <article key={note.id} className="mt-5 border-t border-slate-400/25 pt-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <Link href={'/community/' + note.author.handle} className="break-words font-semibold underline-offset-4 hover:underline">{note.author.nickname}</Link><DateStamp value={note.createdAt} />
         </div>
         <p className="my-3 whitespace-pre-wrap break-words leading-7">{note.body}</p>
-        {(own || viewer?.handle === note.author.handle) && <CommunityForm action="deleteNote" idValue={note.id}><SubmitButton>删除留言</SubmitButton></CommunityForm>}
+        {(own || viewer.handle === note.author.handle) && <CommunityForm action="deleteNote" idValue={note.id}><SubmitButton>删除留言</SubmitButton></CommunityForm>}
       </article>)}
       {pages('notes', guestbook, blog.hasMoreNotes)}
     </section>

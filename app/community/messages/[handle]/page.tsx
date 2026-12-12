@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { getConversation } from '@/lib/communityStore';
+import { legacyOwnerHandle } from '@/lib/communityOwner';
+import { siteConfig } from '@/siteConfig';
 import { CommunityForm, RefreshConversation, SubmitButton } from '../../controls';
 import { currentMember } from '../../server';
 
@@ -9,9 +11,12 @@ const clock = new Intl.DateTimeFormat('zh-CN', { month: 'numeric', day: 'numeric
 
 export default async function ConversationPage({ params, searchParams }: { params: Promise<{ handle: string }>; searchParams: Promise<{ before?: string }> }) {
   const [{ handle }, viewer, query] = await Promise.all([params, currentMember(), searchParams]);
-  if (!viewer) redirect('/friends?returnTo=' + encodeURIComponent('/community/messages/' + handle) + '#account');
+  const oldOwnerLink = handle.toLowerCase() === legacyOwnerHandle;
+  const threadPath = '/community/messages/' + (oldOwnerLink ? siteConfig.communityOwnerHandle : handle.toLowerCase());
+  if (!viewer) redirect('/friends?returnTo=' + encodeURIComponent(threadPath) + '#account');
   const cursor = Number(query.before);
   const before = Number.isSafeInteger(cursor) && cursor > 0 ? cursor : undefined;
+  if (oldOwnerLink) redirect(threadPath + (before ? '?before=' + before : ''));
   const conversation = await getConversation(viewer.handle, handle, before);
   if (!conversation) notFound();
   const { member, messages } = conversation;

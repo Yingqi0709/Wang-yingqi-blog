@@ -12,7 +12,7 @@ import { applyForLink } from './actions';
 
 const panel = 'rounded-3xl border border-white/55 bg-white/55 shadow-xl backdrop-blur-xl dark:border-white/15 dark:bg-slate-800/50';
 
-export default function FriendsBoard({ siteUrl }: { siteUrl: string }) {
+export default function FriendsBoard({ siteUrl, showManage }: { siteUrl: string; showManage: boolean }) {
   const [copyMessage, setCopyMessage] = useState('');
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -50,6 +50,6 @@ export default function FriendsBoard({ siteUrl }: { siteUrl: string }) {
       </form>
       <p role="status" className="mt-2 text-sm">{message}</p>
     </section>
-    <div className="mx-auto mt-4 max-w-3xl text-right"><Link href="/friends/manage" className="text-xs underline underline-offset-4">站主管理</Link></div>
+    {showManage && <div className="mx-auto mt-4 max-w-3xl text-right"><Link href="/friends/manage" className="text-xs underline underline-offset-4">站主管理</Link></div>}
   </div>;
 }
