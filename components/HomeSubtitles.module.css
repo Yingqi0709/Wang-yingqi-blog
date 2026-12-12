@@ -1,0 +1,47 @@
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 3em;
+  max-width: 35em;
+  margin: 0 auto 2.5rem;
+  padding-inline: .5rem;
+  font: 700 clamp(1.15rem, 2.1vw, 1.85rem)/1.45 system-ui, "Microsoft YaHei", sans-serif;
+  color: white;
+  text-align: center;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 90%), 0 2px 12px rgb(0 0 0 / 65%);
+}
+
+.subtitle {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.subtitle::before { content: '“'; }
+.subtitle::after { content: '”'; }
+
+.text {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.caret {
+  display: inline-block;
+  height: .95em;
+  border-inline-start: .09em solid currentColor;
+  vertical-align: -.09em;
+  animation: blink .85s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (max-width: 36rem) {
+  .stage { min-height: 4.5em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret { display: none; }
+}
