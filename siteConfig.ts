@@ -29,6 +29,7 @@ export const siteConfig = {
   defaultPostCover: "https://bu.dusays.com/2026/03/24/69c1e38b346cb.jpg",
 
   // 5. 首页照片墙预览图
+  homePhotoAlbumId: "beauty-girl", // 首页固定展示的「夏祈^」相册
   photoWallImage: "https://bu.dusays.com/2026/03/24/69c1e38b4c370.jpg",
   cloudMusicIds: ["1399112638", "3452798756", "3440221518", "2749401641"],
   social: {
